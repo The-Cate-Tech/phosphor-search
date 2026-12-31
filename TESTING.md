@@ -2,7 +2,7 @@
 
 ## 0.1.0, tested on 2026-12-31 by Claude
 
-Dennis has not tested it. Nobody has used it on a real desktop.
+Dennis installed 0.1.0 on his workstation (Rocky Linux 10.3) on 2026-12-31 and reported that it works and that he changed the search site. He hasn't reported on the list at the end of this file, so everything under "Not tested" still stands.
 
 ### In a Rocky Linux 10.3 container
 
@@ -52,6 +52,39 @@ Found here and fixed: the check of the swap limit read the kernel's value before
 
 The RPM that was tested is `phosphor-search-0.1.0-1.el10.x86_64.rpm`, SHA-256 `e59e3a2577a38bae3e56cd5dd31ad07109267b05c29fcc237d71461ba8357fb0`, built from the commit before this file was completed.
 
+### In the software managers, on Rocky Linux 10.3 (added later on 2026-12-31)
+
+The suite's rule (SOFTWARE-MANAGERS.md in The-Cate-Tech/phosphor-packages) asks for this before a release. A fresh container, as above, with GNOME Software 47.5, KDE Discover 6.7.5 (EPEL), PackageKit 1.2.8 and AppStream 1.0.2. The windows ran on a virtual display and pictures of them were looked at; nobody clicked in them.
+
+The repository was a test copy: made with the Phosphor repository's own tool (its audit, signing, catalogue and index), holding this package only, signed with a throwaway key, served from the test machine. The two store pictures were served from there too, because this repo wasn't public yet. The scripts are in `tests/store/` of phosphor-packages.
+
+| What | How it went |
+|---|---|
+| What `phosphor-packages add` will say about the package | nothing to fix except the two pictures, which don't open until this repo is public |
+| PackageKit after a refresh (`pkcon search name phosphor`) | "Available phosphor-search-0.1.0-1.el10.x86_64 (phosphor)"; the catalogue and the icon arrive in /var/cache/swcatalog |
+| GNOME Software, search for "phosphor" | found, with its own icon and summary |
+| GNOME Software, the app's page | icon, name, developer, both pictures, source "phosphor", Install |
+| KDE Discover, search for "phosphor" | found, with its own icon and summary |
+| KDE Discover, the app's page | icon, version 0.1.0-1.el10, licence, both pictures. Its button reads "Install from Rocky Linux", which is Discover's name for any dnf repository |
+| Installing through PackageKit (`pkcon install`), index and package signature checks on | installs; the engine comes along from EPEL; `rpm -V` clean; `--selftest` passes as an ordinary user |
+| GNOME Software, Installed | lists it with its icon |
+
+### On Fedora 45 (a container, 2026-12-31)
+
+The same RPM, built on and for RHEL 10. A `fedora:45` container: no systemd, no login session, no screen. GTK 4.24.2, libadwaita 1.10.0, WebKitGTK 2.54.5 (Fedora's own), bubblewrap 0.13.1, glibc 2.44, mutter 51.2. The same test copy of the repository.
+
+| What | How it went |
+|---|---|
+| `dnf install phosphor-search` (dnf5), signature checks on | installs; Fedora's `webkitgtk6.0` comes along as a recommended package; `rpm -V` clean |
+| Installed without the engine (weak dependencies off) | `--selftest` says what is missing and gives Fedora's one line, `sudo dnf install webkitgtk6.0`, not the EPEL lines |
+| `--selftest` with the engine | passes; no swap on a disk there, so nothing to block |
+| `tests/proof.sh`, 16 checks, as an ordinary user | all pass; the swap check is skipped, as in every container |
+| GNOME Software 51.1 (it uses its dnf5 plugin, not PackageKit) | found by "phosphor" with its icon; the page with both pictures; shown as installed |
+| KDE Discover 6.8.4 | the app's page with icon, version and pictures |
+| PackageKit 1.4.1 with its dnf5 backend | lists the package as installed from "phosphor" |
+
+This is one run in a container. It says the RHEL 10 build starts and holds its promises with Fedora 45's libraries. It doesn't replace a Fedora desktop, and it says nothing about Fedora 44, 46 or the Atomic desktops.
+
 ## Not tested
 
 - **Any real desktop or hardware.** GNOME or KDE on a real screen, NVIDIA, a HiDPI or fractionally scaled screen, touch.
@@ -66,8 +99,8 @@ The RPM that was tested is `phosphor-search-0.1.0-1.el10.x86_64.rpm`, SHA-256 `e
 - Input methods for other scripts. Screen readers are known not to work (D25).
 - Hibernation (known to write memory to disk).
 - Swap blocking was seen working (the kernel's limit, and a sitting without the warning), but no memory pressure was made to see that nothing reaches the swap file.
-- Fedora, RHEL, AlmaLinux, Debian, Arch.
-- No software manager was tried: not GNOME Software, not KDE Discover, not PackageKit. The package was installed with `dnf` and `rpm`.
+- RHEL, AlmaLinux, Debian, Arch. Fedora only in a container (above): no real Fedora desktop, no swap blocking there, no Atomic desktop.
+- The software managers on a real desktop, with a person clicking Install and Open. The live Phosphor repository with its real key. The store pictures at their real addresses. An update from one version to the next (there is only one version). Cockpit and COSMIC Store.
 
 ## On a real PC, by a person
 

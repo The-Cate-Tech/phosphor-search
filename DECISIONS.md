@@ -151,3 +151,10 @@ The prefix is `browser`, not `search`: `search_search` reads badly, and `web_sea
 ### D30. Reading a page for a model
 
 The reading script runs in a script world of its own, apart from the page's scripts. It takes the text a person would see, so text hidden for machines only isn't read. Control characters and invisible characters are removed, the text is cut at a limit, and the answer says it is data.
+
+### D31. On Fedora, the same package for now
+
+The Phosphor repository carries one build of each app, made on and for RHEL 10; the suite's rule is RHEL first, with Fedora's own builds (COPR) on its roadmap (SOFTWARE-MANAGERS.md in The-Cate-Tech/phosphor-packages). So a Fedora PC that has the repository gets this RHEL 10 build. Nothing in the package had to change for that: the engine is a recommended package, and on Fedora it is in Fedora itself, so it comes along; the notice for a missing engine already gives Fedora its own line (D22).
+
+Tried on 2026-12-31 on Fedora 45 in a container: it installs with dnf, the proof passes, and GNOME Software and KDE Discover list it (TESTING.md). One release of Fedora, no real desktop. If a later Fedora drops something this build links against, the answer is the Fedora build, not a carried library (D23).
+

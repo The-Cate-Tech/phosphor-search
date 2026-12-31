@@ -48,6 +48,8 @@ sudo dnf install webkitgtk6.0
 
 If EPEL is already on, the engine is installed along with Phosphor Search. If it's missing, Phosphor Search says so and shows these two lines.
 
+On Fedora the first two lines are the same, and the engine is Fedora's own and comes along. The package is the one built for RHEL 10. It was tried on Fedora 45 in a container, not on a Fedora desktop: see [TESTING.md](TESTING.md).
+
 ## Use
 
 ```bash
