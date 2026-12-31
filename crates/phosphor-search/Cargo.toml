@@ -1,0 +1,24 @@
+[package]
+name = "phosphor-search"
+description = "A browser that forgets: nothing is kept outside memory"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "phosphor_search"
+path = "src/lib.rs"
+
+# This program links no GTK and no web engine on purpose (D12): it builds the box, and it
+# must still start, and say what is missing, on a PC without the engine.
+[[bin]]
+name = "phosphor-search"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true

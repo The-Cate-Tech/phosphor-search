@@ -1,0 +1,7 @@
+/target/
+/dist/
+/vendor/
+/.cargo/
+__pycache__/
+*.rpm
+*.AppImage

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.the_cate_tech.PhosphorSearch</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Phosphor Search</name>
+  <summary>Browse the web and leave no trace</summary>
+  <developer id="io.github.the_cate_tech">
+    <name>Dennis Godowsky (Cate-Tech)</name>
+  </developer>
+  <description>
+    <p>
+      A web browser that forgets. It has no bookmarks, no history, no saved passwords and no
+      downloads, and it can't write to your disk at all: it runs in a box where its home folder,
+      cache and temporary files are in memory. Close it, and everything is gone.
+    </p>
+    <ul>
+      <li>Forget now: one button ends the box and opens an empty one</li>
+      <li>Cookies, cache and site storage live in memory only; a test proves that nothing on disk changes</li>
+      <li>Kept out of swap where the system allows it, and a crash leaves no memory dump</li>
+      <li>No camera, microphone, location or notifications for any site; sound is off until you switch it on</li>
+      <li>Search with DuckDuckGo, Startpage, Brave Search, Mojeek, Google or your own SearXNG</li>
+      <li>Phosphor Local AI can use it as a last-resort web search, only after you allow it</li>
+    </ul>
+    <p>
+      It forgets; it doesn't hide you. Sites still see your network address. This is a first
+      version, and it has not been tried on real hardware yet.
+    </p>
+    <p>
+      Pages are shown with the WebKitGTK engine, which is updated with your system. On Rocky
+      Linux and RHEL 10 it comes from EPEL; Phosphor Search shows the two commands if it is missing.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.the_cate_tech.PhosphorSearch.desktop</launchable>
+  <provides>
+    <binary>phosphor-search</binary>
+  </provides>
+  <url type="homepage">https://github.com/The-Cate-Tech/phosphor-search</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/phosphor-search/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/phosphor-search</url>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+  </categories>
+  <requires>
+    <display_length compare="ge">600</display_length>
+    <internet>always</internet>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The start page says what is kept: nothing</caption>
+      <image type="source" width="1180" height="800">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-search/main/docs/screenshots/start.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A page, an address bar, and a button that forgets everything</caption>
+      <image type="source" width="1180" height="800">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-search/main/docs/screenshots/page.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0b5</color>
+    <color type="primary" scheme_preference="dark">#17613c</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-12-31">
+      <description>
+        <p>First release, a beta: the browser in its box, Forget now, six search sites, and search and read for Phosphor Local AI.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Phosphor Search
+GenericName=Private Web Browser
+Comment=Browse the web and leave no trace on this PC
+Exec=phosphor-search %u
+Icon=io.github.the_cate_tech.PhosphorSearch
+Terminal=false
+Categories=Network;WebBrowser;
+Keywords=browser;web;internet;private;privacy;incognito;search;forget;history;cookies;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=io.github.the_cate_tech.PhosphorSearch

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Keeping a sourdough starter alive</title>
+<style>
+body { font-family: Georgia, serif; max-width: 640px; margin: 48px auto; padding: 0 24px; line-height: 1.6; color: #222; background: #fbf8f1; }
+h1 { font-size: 2em; line-height: 1.2; } .by { color: #777; font-style: italic; } a { color: #8a4b1c; }
+</style></head><body>
+<article>
+<h1>Keeping a sourdough starter alive</h1>
+<p class="by">A made-up page, written for Phosphor Search's tests and pictures.</p>
+<p>A starter is flour, water and patience. Feed it once a day at room temperature, or once a week if it lives in the fridge. Equal weights of starter, flour and water is the rule most bakers begin with.</p>
+<p>It is ready when it has doubled and a spoonful floats in a glass of water. If a grey liquid gathers on top, it is hungry, not dead: pour it off and feed it.</p>
+<p id="t">timer:no</p>
+<p><a href="two.html">What to bake first</a></p>
+</article>
+<script>
+// Everything a site can try to leave behind.
+document.cookie = "visitor=abc123; max-age=31536000; path=/";
+try { localStorage.setItem("seen", "yes"); sessionStorage.setItem("s", "1"); } catch (e) {}
+try { indexedDB.open("kitchen", 1); } catch (e) {}
+try { caches.open("pages").then(function (c) { return c.add("two.html"); }); } catch (e) {}
+setTimeout(function () { document.getElementById("t").textContent = "The page's own script has run."; }, 200);
+</script>
+</body></html>

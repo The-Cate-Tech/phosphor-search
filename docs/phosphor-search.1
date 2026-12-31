@@ -1,0 +1,50 @@
+.TH PHOSPHOR-SEARCH 1 "2026-12-31" "Phosphor Search 0.1.0" "User Commands"
+.SH NAME
+phosphor-search \- a web browser that keeps nothing
+.SH SYNOPSIS
+.B phosphor-search
+[\fIADDRESS OR WORDS\fR]
+.br
+.B phosphor-search
+\fBstatus\fR | \fBengine\fR [\fINAME\fR] | \fBsound\fR [\fBon\fR|\fBoff\fR] | \fBlink\fR [\fBon\fR|\fBoff\fR]
+.br
+.B phosphor-search
+\fB\-\-selftest\fR | \fB\-\-tool\-schema\fR | \fBcall\fR \fITOOL\fR [\fIJSON\fR]
+.SH DESCRIPTION
+Opens a web browser inside a box built with bubblewrap. Inside the box the system is
+read-only, and the home folder, /tmp, /var/tmp and /run are empty and in memory. The real
+home folder, other drives and the session bus are not there. When the window closes, the
+box ends and everything in it is gone.
+.PP
+There are no bookmarks, no history, no saved passwords and no downloads.
+.SH COMMANDS
+.TP
+.B status
+What is on and what is off, and whether the box is kept out of swap.
+.TP
+.BR engine " [" \fINAME\fR ]
+Lists the search sites, or chooses one.
+.TP
+.BR sound " [" on | off ]
+Sound is off until switched on. It takes effect at the next start.
+.TP
+.BR link " [" on | off ]
+Whether Phosphor Local AI may search and read through this. Switching it on must be typed at a terminal.
+.TP
+.B \-\-selftest
+Builds a box, steps inside and tries to write to the disk. Needs no network and no desktop.
+.TP
+.BR \-\-tool\-schema ", " call
+For programs that run local models. See CONNECTOR.md.
+.TP
+.B \-\-debug
+Shows what the engine prints. That can name the sites visited.
+.SH FILES
+.TP
+.I ~/.config/phosphor-search/settings.json
+Four settings. The only file Phosphor Search keeps.
+.SH EXIT STATUS
+0 on success, 1 when something is missing or a tool call was refused, 2 on wrong usage.
+.SH SEE ALSO
+.BR bwrap (1),
+.BR systemd-run (1)

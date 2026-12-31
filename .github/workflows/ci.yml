@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: rockylinux/rockylinux:10
+      options: --privileged
+    steps:
+      - name: Dependencies
+        run: |
+          dnf -y install dnf-plugins-core epel-release && dnf config-manager --set-enabled crb
+          dnf -y install rust cargo clippy rustfmt gcc make git-core gtk4-devel libadwaita-devel webkitgtk6.0-devel bubblewrap util-linux procps-ng mutter dbus-daemon python3
+          useradd -m tester
+      - uses: actions/checkout@v4
+      - name: Formatting and lint
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Unit tests
+        run: cargo test --workspace --locked
+      - name: Self-test with networking removed
+        run: |
+          cargo build --release --workspace --locked
+          unshare -rn ./target/release/phosphor-search --selftest
+      - name: The launcher must not need GTK or the web engine
+        run: "! ldd target/release/phosphor-search | grep -iE 'gtk|adwaita|webkit|cairo|pango|soup'"
+      - name: The proof, in a real box, as an ordinary user
+        run: |
+          chmod -R a+rX "$PWD" && chmod a+x /github /github/home /__w /__w/* 2>/dev/null || true
+          runuser -u tester -- bash tests/proof.sh "$PWD/target/release/phosphor-search"

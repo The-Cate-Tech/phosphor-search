@@ -1,0 +1,22 @@
+[package]
+name = "phosphor-search-window"
+description = "The window and web engine of Phosphor Search. Runs only inside its box"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "phosphor-search-window"
+path = "src/main.rs"
+
+[dependencies]
+phosphor-search.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+gtk.workspace = true
+adw.workspace = true
+webkit = { package = "webkit6", version = "0.6", features = ["v2_46"] }
