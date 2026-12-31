@@ -11,9 +11,11 @@ WebKitGTK 2.54.5 from EPEL, GTK 4.16.7, libadwaita 1.6.10, bubblewrap 0.10.0. As
 | What | How it went |
 |---|---|
 | Unit tests (36), clippy with warnings as errors, rustfmt | pass |
+| `phosphor-search --selftest \| head -2` (a reader that goes away) | ends quietly; an earlier build panicked here |
 | `--selftest`, also with networking removed (`unshare -rn`) | pass: a box opens, nothing on disk can be written from inside, no core dumps |
 | `rpmbuild -ta` from the vendored tarball, offline, with its own tests and self-test | builds |
-| `tests/proof.sh`, 15 checks, from the built programs and from the installed RPM | all pass |
+| `tests/proof.sh`, 16 checks, from the built programs and from the installed RPM in a fresh container | all pass |
+| The RPM in a fresh container with EPEL on | the engine comes along as a recommended package |
 | A sitting on a made-up site that sets a cookie, site storage, a database and a cache, then a search for anything changed on any disk | nothing changed |
 | A second sitting on the same site | it sees no cookie and no storage from the first |
 | Forget now (chosen by the test, not clicked) | the box is ended, an empty browser opens |
@@ -34,7 +36,21 @@ The real searches went through the test network's proxy. That path is the same c
 
 ### In a Rocky Linux 10.3 virtual machine
 
-VM-RESULTS
+The Rocky 10.3 cloud image under QEMU, with no hardware acceleration (slow). SELinux enforcing, systemd 257, the newer cgroup layout, a 512 MB swap file on disk. As an ordinary user over SSH.
+
+| What | How it went |
+|---|---|
+| Installing the RPM with only BaseOS, AppStream and extras switched on | installs; `rpm -V` clean |
+| Starting it without the engine | says what is missing, with the two lines to type; `call` answers with the same reason |
+| `--selftest` | passes, with "the box is kept out of swap (checked: the kernel's swap limit for it is 0)" |
+| With EPEL on | WebKitGTK 2.54.5 installs; in the container, it also came along by itself as a recommended package |
+| One whole sitting from the installed RPM, under SELinux, in a systemd scope | the made-up page loaded and its script ran; the launcher printed nothing; no process was left; nothing of the user's changed on disk; the status bar showed no swap warning |
+| SELinux denials during all of it | none |
+| The rest of `tests/proof.sh` | **not run**: the test's desktop (mutter, drawing on an emulated processor) crashed after the first sitting, twice. That is the test machine, not Phosphor Search, but it means the second sitting, Forget now, the menu and the jobs for a model were only tested in the container |
+
+Found here and fixed: the check of the swap limit read the kernel's value before systemd had written it, and so said "not blocked" on a system where it was. It now waits for it (D11). The container couldn't show this: it has no systemd session.
+
+The RPM that was tested is `phosphor-search-0.1.0-1.el10.x86_64.rpm`, SHA-256 `e59e3a2577a38bae3e56cd5dd31ad07109267b05c29fcc237d71461ba8357fb0`, built from the commit before this file was completed.
 
 ## Not tested
 
@@ -49,7 +65,9 @@ VM-RESULTS
 - Long sittings, many tabs, how much memory it takes.
 - Input methods for other scripts. Screen readers are known not to work (D25).
 - Hibernation (known to write memory to disk).
-- Fedora, RHEL, AlmaLinux, Debian, Arch. GNOME Software and KDE Discover showing the listing.
+- Swap blocking was seen working (the kernel's limit, and a sitting without the warning), but no memory pressure was made to see that nothing reaches the swap file.
+- Fedora, RHEL, AlmaLinux, Debian, Arch.
+- No software manager was tried: not GNOME Software, not KDE Discover, not PackageKit. The package was installed with `dnf` and `rpm`.
 
 ## On a real PC, by a person
 
