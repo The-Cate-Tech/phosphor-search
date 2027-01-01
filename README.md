@@ -81,6 +81,8 @@ Command `phosphor-search`. App ID `io.github.the_cate_tech.PhosphorSearch`. Repo
 
 Most of the code and documentation here is written by Claude, an AI assistant made by Anthropic, working to Dennis Godowsky's direction. Commits say so. [TESTING.md](TESTING.md) says what was tested and what wasn't.
 
+The policy for the whole suite: [AI-POLICY.md](AI-POLICY.md).
+
 ## Build it yourself
 
 ```bash
